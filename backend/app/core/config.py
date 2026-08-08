@@ -16,9 +16,9 @@ class Settings(BaseSettings):
     
     # Ollama AI Configuration
     OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "https://wild-bikes-start.loca.lt")
-    DEFAULT_MODEL: str = "qwen2.5:3b"
+    DEFAULT_MODEL: str = "gemma:2b"
     SECONDARY_MODEL: str = "phi3:mini"
-    OPTIONAL_MODEL: str = "gemma:2b"
+    OPTIONAL_MODEL: str = "qwen2.5:3b"
     
     # CORS
     ALLOWED_ORIGINS: list = ["*"]
