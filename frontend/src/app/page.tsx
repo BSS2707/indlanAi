@@ -22,7 +22,8 @@ import {
   Paperclip,
   Moon,
   Sun,
-  ChevronDown
+  ChevronDown,
+  Menu
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ChatSession, ChatMessage } from '@/types';
@@ -355,7 +356,7 @@ export default function ChatPage() {
               onClick={() => setSidebarOpen(!sidebarOpen)}
               className="p-2 rounded-lg hover:bg-gray-100 transition md:hidden"
             >
-              <MessageSquare className="w-5 h-5 text-slate-600" />
+              <Menu className="w-5 h-5 text-slate-600" />
             </button>
             <div className="flex items-center space-x-2">
               <span className="font-semibold text-[#0F172A]">
