@@ -16,13 +16,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="bg-white text-[#0F172A] min-h-screen antialiased flex flex-col">
+    <html lang="en" className="h-full">
+      <body className="bg-[#0F172A] text-slate-100 h-full min-h-screen antialiased flex flex-col overflow-hidden">
         <AuthProvider>
           <Navbar />
-          <div className="flex-1">
+          <main className="flex-1 flex flex-col min-h-0 overflow-hidden relative">
             {children}
-          </div>
+          </main>
         </AuthProvider>
       </body>
     </html>

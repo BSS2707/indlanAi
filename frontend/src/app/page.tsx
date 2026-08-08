@@ -14,16 +14,12 @@ import {
   Plus,
   Search,
   MoreVertical,
-  Send,
-  Square,
-  Copy,
-  ThumbsUp,
-  ThumbsDown,
-  Paperclip,
   Moon,
   Sun,
-  ChevronDown,
-  Menu
+  Menu,
+  PanelLeft,
+  PanelLeftClose,
+  Trash2
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ChatSession, ChatMessage } from '@/types';
@@ -39,9 +35,8 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [selectedModel, setSelectedModel] = useState<string>('qwen2.5:3b');
   const [isStreaming, setIsStreaming] = useState<boolean>(false);
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
   const [darkMode, setDarkMode] = useState<boolean>(true);
-  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [abortController, setAbortController] = useState<AbortController | null>(null);
 
@@ -190,18 +185,18 @@ export default function ChatPage() {
     }
   };
 
-  const handleLogout = () => {
-    logoutUser();
+  const handleLogout = async () => {
+    await logoutUser();
     router.push('/login');
   };
 
   // Show loading state while checking auth
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="flex-1 flex items-center justify-center bg-[#0F172A]">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-[#2563EB]/30 border-t-[#2563EB] rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-slate-500 text-sm">Loading...</p>
+          <div className="w-12 h-12 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-400 text-sm font-medium">Loading IndLan AI...</p>
         </div>
       </div>
     );
@@ -213,13 +208,11 @@ export default function ChatPage() {
   }
 
   const navItems = [
-    { id: 'chat', label: 'Chat', icon: MessageSquare, path: '/' },
-    { id: 'history', label: 'Chat History', icon: History, path: '/history' },
-    { id: 'models', label: 'AI Models', icon: Cpu, path: '/models' },
-    { id: 'donate', label: 'Donate', icon: Heart, path: '/donate' },
-    { id: 'profile', label: 'Profile', icon: User, path: '/profile' },
-    { id: 'settings', label: 'Settings', icon: Settings, path: '/settings' },
-    { id: 'help', label: 'Help', icon: HelpCircle, path: '/help' },
+    { id: 'chat', label: 'New Chat', icon: MessageSquare, action: handleNewChat },
+    { id: 'history', label: 'History', icon: History, action: () => router.push('/history') },
+    { id: 'models', label: 'AI Models', icon: Cpu, action: () => router.push('/models') },
+    { id: 'donate', label: 'Donate', icon: Heart, action: () => router.push('/donate') },
+    { id: 'settings', label: 'Settings', icon: Settings, action: () => router.push('/settings') },
   ];
 
   const filteredSessions = sessions.filter(session =>
@@ -227,215 +220,207 @@ export default function ChatPage() {
   );
 
   return (
-    <div className={`flex h-screen ${darkMode ? 'bg-[#0F172A]' : 'bg-white'} relative`}>
-      {/* Mobile Overlay */}
+    <div className={`flex-1 flex w-full h-full overflow-hidden ${darkMode ? 'bg-[#0F172A] text-slate-100' : 'bg-slate-50 text-slate-900'} relative`}>
+      
+      {/* Mobile Drawer Overlay Backdrop */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          className="fixed inset-0 bg-black/60 z-30 md:hidden backdrop-blur-sm transition-opacity"
           onClick={() => setSidebarOpen(false)}
         />
       )}
       
-      {/* Sidebar */}
-      <aside className={`${sidebarOpen ? 'w-72' : 'w-16'} ${darkMode ? 'bg-[#1E293B] border-gray-700' : 'bg-white border-gray-200'} border-r flex flex-col transition-all duration-300 fixed md:relative z-50 h-full`}>
-        {/* Logo */}
-        <div className="p-4 border-b border-gray-200">
+      {/* Sidebar (Mobile Slide-over & Desktop Expandable) */}
+      <aside 
+        className={`
+          fixed md:relative inset-y-0 left-0 z-40 h-full flex flex-col transition-all duration-300 ease-in-out
+          ${darkMode ? 'bg-[#1E293B] border-slate-800' : 'bg-white border-slate-200'} border-r shadow-xl md:shadow-none
+          ${sidebarOpen ? 'w-72 translate-x-0' : '-translate-x-full md:translate-x-0 md:w-16'}
+        `}
+      >
+        {/* Sidebar Header & New Chat Button */}
+        <div className="p-3 border-b border-slate-700/50 flex items-center justify-between">
           <button
             onClick={handleNewChat}
-            className="flex items-center space-x-3 w-full p-3 rounded-xl hover:bg-gray-100 transition"
+            className={`flex items-center space-x-3 w-full p-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium shadow-md transition-all ${!sidebarOpen && 'md:justify-center md:px-0'}`}
+            title="Start New Chat"
           >
-            <img src="/logo.png" alt="IndLan AI" className="w-8 h-8 rounded-lg object-cover" />
-            {sidebarOpen && (
-              <span className="font-semibold text-[#0F172A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                New Chat
-              </span>
-            )}
+            <Plus className="w-5 h-5 flex-shrink-0" />
+            {sidebarOpen && <span className="text-sm font-semibold truncate">New Chat</span>}
           </button>
+
+          {sidebarOpen && (
+            <button
+              onClick={() => setSidebarOpen(false)}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 md:hidden ml-2"
+              title="Close Sidebar"
+            >
+              <PanelLeftClose className="w-5 h-5" />
+            </button>
+          )}
         </div>
 
-        {/* Search */}
+        {/* Chat History Search */}
         {sidebarOpen && (
-          <div className="p-3">
+          <div className="p-3 pb-1">
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 transform -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search chats..."
+                placeholder="Search history..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-gray-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className={`w-full pl-9 pr-3 py-1.5 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/50 ${darkMode ? 'bg-slate-900/80 text-white placeholder-slate-500 border border-slate-700' : 'bg-slate-100 text-slate-900 border border-slate-300'}`}
               />
             </div>
           </div>
         )}
 
-        {/* Chat History */}
-        <nav className="flex-1 overflow-y-auto p-3 scrollbar-thin">
+        {/* Chat Sessions History List */}
+        <div className="flex-1 overflow-y-auto p-2 space-y-1 scrollbar-thin">
+          {sidebarOpen && (
+            <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-3 py-2">
+              Recent Chats
+            </p>
+          )}
+
           {filteredSessions.length === 0 ? (
-            <p className="text-xs text-slate-500 text-center py-4">No chat history</p>
+            sidebarOpen ? (
+              <p className="text-xs text-slate-500 text-center py-6">No chat history yet</p>
+            ) : null
           ) : (
             filteredSessions.map((session) => (
               <div
                 key={session.id}
-                onClick={() => handleSelectSession(session.id)}
-                className={`group flex items-center justify-between p-3 rounded-lg mb-1 cursor-pointer transition ${
+                onClick={() => {
+                  handleSelectSession(session.id);
+                  if (window.innerWidth < 768) setSidebarOpen(false);
+                }}
+                className={`group flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition text-xs font-medium ${
                   currentSessionId === session.id
-                    ? 'bg-[#EFF6FF] text-[#2563EB]'
-                    : 'hover:bg-gray-100 text-slate-700'
-                }`}
+                    ? 'bg-blue-600/20 text-blue-400 border border-blue-500/30'
+                    : darkMode
+                    ? 'hover:bg-slate-800/80 text-slate-300'
+                    : 'hover:bg-slate-100 text-slate-700'
+                } ${!sidebarOpen && 'md:justify-center'}`}
+                title={session.title}
               >
-                <div className="flex items-center space-x-2 flex-1 min-w-0">
-                  <MessageSquare className="w-4 h-4 flex-shrink-0" />
+                <div className="flex items-center space-x-2.5 min-w-0 flex-1">
+                  <MessageSquare className="w-4 h-4 text-blue-400 flex-shrink-0" />
                   {sidebarOpen && (
-                    <span className="text-sm truncate">{session.title}</span>
+                    <span className="truncate">{session.title}</span>
                   )}
                 </div>
-                <button
-                  onClick={(e) => handleDeleteSession(session.id, e)}
-                  className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-100 rounded transition"
-                >
-                  <MoreVertical className="w-4 h-4 text-slate-400 hover:text-red-500" />
-                </button>
+
+                {sidebarOpen && (
+                  <button
+                    onClick={(e) => handleDeleteSession(session.id, e)}
+                    className="opacity-0 group-hover:opacity-100 p-1 hover:bg-red-500/20 text-slate-400 hover:text-red-400 rounded-lg transition"
+                    title="Delete Chat"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             ))
           )}
-        </nav>
+        </div>
 
-        {/* Navigation */}
-        <nav className="p-3 border-t border-gray-200 space-y-1">
-          {navItems.map((item) => {
+        {/* Sidebar Bottom Nav Actions */}
+        <nav className="p-2 border-t border-slate-700/50 space-y-1">
+          {navItems.slice(1).map((item) => {
             const Icon = item.icon;
             return (
               <button
                 key={item.id}
-                onClick={() => router.push(item.path)}
-                className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition ${
-                  item.id === 'chat' ? 'bg-[#EFF6FF] text-[#2563EB]' : 'hover:bg-gray-100 text-slate-700'
-                }`}
+                onClick={() => {
+                  item.action();
+                  if (window.innerWidth < 768) setSidebarOpen(false);
+                }}
+                className={`w-full flex items-center space-x-3 px-3 py-2 rounded-xl transition text-xs font-medium ${
+                  darkMode ? 'hover:bg-slate-800 text-slate-300 hover:text-white' : 'hover:bg-slate-100 text-slate-700'
+                } ${!sidebarOpen && 'md:justify-center md:px-0'}`}
+                title={item.label}
               >
-                <Icon className="w-4 h-4 flex-shrink-0" />
-                {sidebarOpen && <span className="text-sm font-medium">{item.label}</span>}
+                <Icon className="w-4 h-4 flex-shrink-0 text-slate-400" />
+                {sidebarOpen && <span>{item.label}</span>}
               </button>
             );
           })}
           
           <button
             onClick={handleLogout}
-            className="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-red-50 text-red-600 transition"
+            className={`w-full flex items-center space-x-3 px-3 py-2 rounded-xl text-red-400 hover:bg-red-500/10 transition text-xs font-medium ${!sidebarOpen && 'md:justify-center md:px-0'}`}
+            title="Sign Out"
           >
             <LogOut className="w-4 h-4 flex-shrink-0" />
-            {sidebarOpen && <span className="text-sm font-medium">Sign Out</span>}
+            {sidebarOpen && <span>Sign Out</span>}
           </button>
         </nav>
-
-        {/* User Profile */}
-        <div className="p-3 border-t border-gray-200">
-          <button
-            onClick={() => router.push('/profile')}
-            className="w-full flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 transition"
-          >
-            <div className="w-9 h-9 rounded-full bg-[#2563EB] flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
-              {user?.username?.[0]?.toUpperCase() || 'U'}
-            </div>
-            {sidebarOpen && (
-              <div className="flex-1 min-w-0 text-left">
-                <p className="text-sm font-medium text-[#0F172A] truncate">{user?.username || 'User'}</p>
-                <p className="text-xs text-slate-500 truncate">View Profile</p>
-              </div>
-            )}
-          </button>
-        </div>
       </aside>
 
-      {/* Main Chat Area */}
-      <main className="flex-1 flex flex-col overflow-hidden">
-        {/* Header */}
-        <header className={`h-14 ${darkMode ? 'bg-[#1E293B] border-gray-700' : 'bg-white border-gray-200'} border-b px-4 flex items-center justify-between`}>
+      {/* Main Chat Work Area */}
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+        
+        {/* Chat Sub-Header */}
+        <div className={`h-12 px-4 flex items-center justify-between border-b ${darkMode ? 'bg-[#0F172A] border-slate-800' : 'bg-white border-slate-200'} flex-shrink-0`}>
           <div className="flex items-center space-x-3">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 transition md:hidden"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition focus:outline-none"
+              title="Toggle Sidebar History"
             >
-              <Menu className="w-5 h-5 text-slate-600" />
+              {sidebarOpen ? <PanelLeftClose className="w-5 h-5" /> : <PanelLeft className="w-5 h-5" />}
             </button>
-            <div className="flex items-center space-x-2">
-              <span className="font-semibold text-[#0F172A]">
-                {currentSessionId
-                  ? sessions.find((s) => s.id === currentSessionId)?.title || 'Chat'
-                  : 'New Chat'}
-              </span>
-            </div>
+
+            <span className={`text-sm font-semibold truncate ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+              {currentSessionId
+                ? sessions.find((s) => s.id === currentSessionId)?.title || 'Active Chat'
+                : 'New Chat'}
+            </span>
           </div>
 
           <div className="flex items-center space-x-2">
             <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-lg hover:bg-gray-100 transition"
+              onClick={handleNewChat}
+              className="flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 text-xs font-medium border border-blue-500/30 transition"
             >
-              {darkMode ? <Sun className="w-5 h-5 text-slate-600" /> : <Moon className="w-5 h-5 text-slate-600" />}
+              <Plus className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">New Chat</span>
             </button>
-            <div className="relative">
-              <button
-                onClick={() => setShowProfileDropdown(!showProfileDropdown)}
-                className="p-2 rounded-lg hover:bg-gray-100 transition"
-              >
-                <User className="w-5 h-5 text-slate-600" />
-              </button>
-              {showProfileDropdown && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-200 py-2 z-50">
-                  <button
-                    onClick={() => { router.push('/profile'); setShowProfileDropdown(false); }}
-                    className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 flex items-center space-x-2"
-                  >
-                    <User className="w-4 h-4" />
-                    <span>My Profile</span>
-                  </button>
-                  <button
-                    onClick={() => { router.push('/settings'); setShowProfileDropdown(false); }}
-                    className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 flex items-center space-x-2"
-                  >
-                    <Settings className="w-4 h-4" />
-                    <span>Settings</span>
-                  </button>
-                  <button
-                    onClick={() => { setDarkMode(!darkMode); setShowProfileDropdown(false); }}
-                    className="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 flex items-center space-x-2"
-                  >
-                    {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                    <span>{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
-                  </button>
-                  <hr className="my-2" />
-                  <button
-                    onClick={() => { handleLogout(); setShowProfileDropdown(false); }}
-                    className="w-full px-4 py-2 text-left text-sm hover:bg-red-50 text-red-600 flex items-center space-x-2"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Sign Out</span>
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </header>
 
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4">
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+              title="Toggle Theme"
+            >
+              {darkMode ? <Sun className="w-4.5 h-4.5 text-yellow-400" /> : <Moon className="w-4.5 h-4.5 text-slate-600" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Chat Messages / Welcome Banner */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 scrollbar-thin">
           {messages.length === 0 ? (
-            <div className="max-w-3xl mx-auto flex flex-col items-center justify-center h-full text-center space-y-8">
-              <img
-                src="/logo.png"
-                alt="IndLan AI"
-                className="w-24 h-24 rounded-2xl object-cover"
-              />
-              <div>
-                <h1 className="text-3xl font-bold text-[#0F172A] mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
+            <div className="max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 p-1 shadow-2xl">
+                <img
+                  src="/logo.png"
+                  alt="IndLan AI Logo"
+                  className="w-full h-full rounded-xl object-cover"
+                />
+              </div>
+              <div className="space-y-2">
+                <h1 className={`text-2xl sm:text-4xl font-bold tracking-tight ${darkMode ? 'text-white' : 'text-slate-900'}`} style={{ fontFamily: 'Poppins, sans-serif' }}>
                   Welcome to IndLan AI
                 </h1>
-                <p className="text-slate-500">How can I help you today?</p>
+                <p className={`text-sm sm:text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'} max-w-md mx-auto`}>
+                  How can I help you today? Select a model below and start asking questions.
+                </p>
               </div>
             </div>
           ) : (
-            <div className="max-w-3xl mx-auto space-y-6">
+            <div className="max-w-3xl mx-auto space-y-6 pb-4">
               {messages.map((msg, idx) => (
                 <MessageItem key={idx} message={msg} darkMode={darkMode} />
               ))}
@@ -444,18 +429,21 @@ export default function ChatPage() {
           )}
         </div>
 
-        {/* Input */}
-        <div className="p-4 border-t border-gray-200">
-          <ChatInput
-            onSendMessage={handleSendMessage}
-            isStreaming={isStreaming}
-            selectedModel={selectedModel}
-            onSelectModel={setSelectedModel}
-            onStopGeneration={handleStopGeneration}
-            darkMode={darkMode}
-          />
+        {/* Bottom Chat Input Bar */}
+        <div className="w-full flex-shrink-0 px-2 sm:px-4 pb-4 pt-1 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/90 to-transparent">
+          <div className="max-w-3xl mx-auto">
+            <ChatInput
+              onSendMessage={handleSendMessage}
+              isStreaming={isStreaming}
+              selectedModel={selectedModel}
+              onSelectModel={setSelectedModel}
+              onStopGeneration={handleStopGeneration}
+              darkMode={darkMode}
+            />
+          </div>
         </div>
-      </main>
+      </div>
+
     </div>
   );
 }
