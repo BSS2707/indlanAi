@@ -2,6 +2,8 @@ export interface User {
   id: number | string;
   username: string;
   email: string;
+  displayName?: string;
+  photoURL?: string;
   is_admin?: boolean;
   created_at: string;
 }

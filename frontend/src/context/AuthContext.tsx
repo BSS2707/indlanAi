@@ -3,13 +3,16 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '@/types';
 import { getMe, login, register, removeAuthToken, getAuthToken, setAuthToken } from '@/lib/api';
+import { auth, googleProvider } from '@/lib/firebase';
+import { signInWithPopup, signOut, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
   loginUser: (email: string, pass: string) => Promise<void>;
   registerUser: (username: string, email: string, pass: string) => Promise<void>;
-  logoutUser: () => void;
+  signInWithGoogle: () => Promise<void>;
+  logoutUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -19,7 +22,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    async function loadUser() {
+    // Listen for Firebase Auth changes
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser: FirebaseUser | null) => {
+      if (fbUser) {
+        const formattedUser: User = {
+          id: fbUser.uid,
+          username: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
+          displayName: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
+          email: fbUser.email || '',
+          photoURL: fbUser.photoURL || undefined,
+          is_admin: fbUser.email === 'bhavya@indlan.me',
+          created_at: new Date().toISOString(),
+        };
+        setUser(formattedUser);
+        setLoading(false);
+        return;
+      }
+
+      // If no Firebase user, check local backend API token
       const token = getAuthToken();
       if (token) {
         try {
@@ -29,33 +49,35 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           removeAuthToken();
           setUser(null);
         }
+      } else {
+        setUser(null);
       }
       setLoading(false);
-    }
-    loadUser();
+    });
+
+    return () => unsubscribe();
   }, []);
 
   const loginUser = async (email: string, pass: string) => {
-    // Check for admin credentials (hardcoded as requested)
+    // Check for admin credentials
     const ADMIN_EMAIL = 'bhavya@indlan.me';
     const ADMIN_PASS = 'bhavya6696';
     
     if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-      // Admin login - create admin user object
       const adminUser: User = {
         id: 'admin',
         username: 'Admin',
+        displayName: 'Admin',
         email: ADMIN_EMAIL,
         is_admin: true,
         created_at: new Date().toISOString(),
       };
       setUser(adminUser);
-      // Store a special admin token
       setAuthToken('admin_token_' + Date.now());
       return;
     }
     
-    // Normal user login via API
+    // Normal user login via backend API
     const res = await login(email, pass);
     setUser(res.user);
   };
@@ -65,13 +87,41 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(res.user);
   };
 
-  const logoutUser = () => {
+  const signInWithGoogle = async () => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const fbUser = result.user;
+      if (fbUser) {
+        const formattedUser: User = {
+          id: fbUser.uid,
+          username: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
+          displayName: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
+          email: fbUser.email || '',
+          photoURL: fbUser.photoURL || undefined,
+          is_admin: fbUser.email === 'bhavya@indlan.me',
+          created_at: new Date().toISOString(),
+        };
+        setUser(formattedUser);
+        setAuthToken('firebase_token_' + (await fbUser.getIdToken()));
+      }
+    } catch (err: any) {
+      console.error('Firebase Google Auth error:', err);
+      throw err;
+    }
+  };
+
+  const logoutUser = async () => {
+    try {
+      await signOut(auth);
+    } catch (err) {
+      console.error('Error signing out of Firebase:', err);
+    }
     removeAuthToken();
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, loginUser, registerUser, logoutUser }}>
+    <AuthContext.Provider value={{ user, loading, loginUser, registerUser, signInWithGoogle, logoutUser }}>
       {children}
     </AuthContext.Provider>
   );
@@ -84,3 +134,4 @@ export function useAuth() {
   }
   return context;
 }
+

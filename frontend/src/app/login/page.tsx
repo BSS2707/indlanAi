@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   
-  const { loginUser } = useAuth();
+  const { loginUser, signInWithGoogle } = useAuth();
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -31,13 +31,13 @@ export default function LoginPage() {
   };
 
   const handleGoogleSignIn = async () => {
+    setError(null);
     setLoading(true);
     try {
-      // Firebase Google Auth would be implemented here
-      // For now, redirect to a placeholder
-      window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}&redirect_uri=${encodeURIComponent(window.location.origin)}&response_type=token&scope=email profile`;
+      await signInWithGoogle();
+      router.push('/');
     } catch (err: any) {
-      setError('Google sign-in failed');
+      setError(err.message || 'Google sign-in failed');
       setLoading(false);
     }
   };

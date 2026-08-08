@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
+import { Navbar } from '@/components/Navbar';
 import '@/lib/firebase';
 
 export const metadata: Metadata = {
@@ -16,9 +17,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-white text-[#0F172A] min-h-screen antialiased">
+      <body className="bg-white text-[#0F172A] min-h-screen antialiased flex flex-col">
         <AuthProvider>
-          {children}
+          <Navbar />
+          <div className="flex-1">
+            {children}
+          </div>
         </AuthProvider>
       </body>
     </html>
