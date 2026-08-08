@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./indlan.db")
     
     # Ollama AI Configuration
-    OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "https://wild-bikes-start.loca.lt")
+    OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "https://trustless-stubbed-harmonics.ngrok-free.dev")
     DEFAULT_MODEL: str = "gemma:2b"
     SECONDARY_MODEL: str = "phi3:mini"
     OPTIONAL_MODEL: str = "qwen2.5:3b"
