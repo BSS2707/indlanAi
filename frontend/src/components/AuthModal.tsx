@@ -47,10 +47,10 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-sm glass-panel rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-sm glass-panel rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-white/10">
+        <div className="flex items-center justify-between p-4 border-b border-white/10 shrink-0">
           <div className="flex items-center space-x-2">
             <Sparkles className="w-5 h-5 text-cyan-400" />
             <h2 className="font-semibold text-white text-base">
@@ -66,7 +66,7 @@ export function AuthModal({ isOpen, onClose }: AuthModalProps) {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-5 space-y-3.5">
+        <form onSubmit={handleSubmit} className="p-5 space-y-3.5 overflow-y-auto flex-1">
           {!isLogin && (
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">Username</label>

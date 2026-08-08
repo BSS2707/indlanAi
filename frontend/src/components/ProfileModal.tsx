@@ -16,10 +16,10 @@ export function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-md glass-panel rounded-2xl border border-white/10 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-md glass-panel rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-white/10">
+        <div className="flex items-center justify-between p-4 border-b border-white/10 shrink-0">
           <div className="flex items-center space-x-2">
             <UserIcon className="w-5 h-5 text-cyan-400" />
             <h2 className="font-semibold text-white text-base">User Profile</h2>
@@ -33,7 +33,7 @@ export function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
         </div>
 
         {/* Content */}
-        <div className="p-5 space-y-4">
+        <div className="p-5 space-y-4 overflow-y-auto flex-1">
           
           {/* User Card */}
           <div className="flex items-center space-x-4 p-4 rounded-xl bg-slate-900/60 border border-white/5">

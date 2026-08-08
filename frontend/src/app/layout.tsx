@@ -17,10 +17,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="h-full">
-      <body className="bg-[#0F172A] text-slate-100 h-full min-h-screen antialiased flex flex-col overflow-hidden">
+      <body className="bg-[#0F172A] text-slate-100 h-full min-h-screen antialiased flex flex-col overflow-x-hidden">
         <AuthProvider>
           <Navbar />
-          <main className="flex-1 flex flex-col min-h-0 overflow-hidden relative">
+          <main className="flex-1 flex flex-col min-h-0 overflow-y-auto overflow-x-hidden relative">
             {children}
           </main>
         </AuthProvider>
