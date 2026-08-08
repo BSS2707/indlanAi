@@ -235,6 +235,94 @@ cd backend
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
+## Deployment
+
+### Vercel + Render Deployment
+
+#### Backend Deployment (Render)
+
+1. **Create Render Account**
+   - Go to [render.com](https://render.com) and sign up
+   - Connect your GitHub account
+
+2. **Create PostgreSQL Database**
+   - Go to Render Dashboard → New → PostgreSQL
+   - Name: `indlan-db`
+   - Choose region closest to your users
+   - Click "Create Database"
+   - Copy the internal database URL
+
+3. **Update Backend for PostgreSQL**
+   - Install `psycopg2-binary` in backend requirements:
+   ```bash
+   pip install psycopg2-binary
+   ```
+   - Update `backend/app/core/config.py`:
+   ```python
+   DATABASE_URL = os.getenv("DATABASE_URL")
+   ```
+
+4. **Deploy Backend**
+   - Go to Render Dashboard → New → Web Service
+   - Connect your GitHub repo
+   - Select `indlanAi/backend` as root directory
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - Add Environment Variables:
+     - `DATABASE_URL`: Your PostgreSQL connection string
+     - `OLLAMA_BASE_URL`: Your Ollama server URL
+     - `SECRET_KEY`: Generate a random secret key
+   - Click "Create Web Service"
+   - Copy the deployed backend URL
+
+5. **Note**: For production, you'll need a separate Ollama server or switch to a cloud AI API
+
+#### Frontend Deployment (Vercel)
+
+1. **Create Vercel Account**
+   - Go to [vercel.com](https://vercel.com) and sign up
+   - Connect your GitHub account
+
+2. **Deploy Frontend**
+   - Go to Vercel Dashboard → Add New Project
+   - Import your GitHub repo `BSS2707/indlanAi`
+   - Set Root Directory to `frontend`
+   - Framework Preset: Next.js
+   - Add Environment Variable:
+     - `NEXT_PUBLIC_API_URL`: Your Render backend URL (e.g., `https://your-backend.onrender.com`)
+   - Click "Deploy"
+   - Wait for deployment to complete
+
+3. **Custom Domain (Optional)**
+   - Go to project settings → Domains
+   - Add your custom domain
+   - Update DNS records as instructed
+
+#### Post-Deployment Steps
+
+1. **Run Database Migrations**
+   - Access your Render service
+   - Use the Render shell to run migrations if needed
+
+2. **Test the Application**
+   - Visit your Vercel URL
+   - Test registration and login
+   - Test chat functionality
+   - Verify API connectivity
+
+3. **Monitor Logs**
+   - Check Render logs for backend issues
+   - Check Vercel logs for frontend issues
+
+### Alternative: Railway (All-in-One)
+
+1. Create account at [railway.app](https://railway.app)
+2. Click "New Project" → "Deploy from GitHub repo"
+3. Select `BSS2707/indlanAi`
+4. Railway will detect both services
+5. Add environment variables for each service
+6. Deploy both frontend and backend together
+
 ## Troubleshooting
 
 ### Backend won't start
@@ -251,6 +339,12 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 - Use a smaller model (qwen2.5:3b)
 - Lower temperature in settings
 - Ensure Ollama has sufficient resources
+
+### Deployment Issues
+- Check Render logs for backend errors
+- Verify environment variables are set correctly
+- Ensure database connection string is valid
+- Check Vercel deployment logs for frontend errors
 
 ## License
 
