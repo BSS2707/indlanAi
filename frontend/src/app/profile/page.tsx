@@ -146,21 +146,21 @@ export default function ProfilePage() {
             Profile Picture
           </h2>
           
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
             <div className="relative">
               {profileImage ? (
                 <img
                   src={profileImage}
                   alt="Profile"
-                  className="w-24 h-24 rounded-2xl object-cover"
+                  className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover"
                 />
               ) : (
-                <div className="w-24 h-24 rounded-2xl bg-[#2563EB] flex items-center justify-center text-white text-3xl font-semibold">
+                <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-[#2563EB] flex items-center justify-center text-white text-3xl sm:text-4xl font-semibold">
                   {user?.username?.[0]?.toUpperCase() || 'U'}
                 </div>
               )}
-              <label className="absolute bottom-0 right-0 w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center cursor-pointer hover:bg-gray-100 transition">
-                <Camera className="w-4 h-4 text-slate-600" />
+              <label className="absolute bottom-0 right-0 w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full shadow-lg flex items-center justify-center cursor-pointer hover:bg-gray-100 transition">
+                <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" />
                 <input
                   type="file"
                   accept="image/*"

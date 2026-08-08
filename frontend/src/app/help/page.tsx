@@ -13,7 +13,11 @@ import {
   ChevronRight,
   ArrowLeft,
   ExternalLink,
-  Heart
+  Heart,
+  Menu,
+  History,
+  Cpu,
+  User
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
@@ -23,6 +27,7 @@ export default function HelpPage() {
   
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const faqs = [
     {
@@ -92,19 +97,92 @@ export default function HelpPage() {
       {/* Header */}
       <header className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <button
-            onClick={() => router.back()}
-            className="flex items-center space-x-2 text-slate-600 hover:text-[#2563EB] transition"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            <span className="font-medium">Back</span>
-          </button>
-          <h1 className="text-xl font-bold text-[#0F172A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Help & Support
-          </h1>
+          <div className="flex items-center space-x-4">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-lg hover:bg-gray-100 transition md:hidden"
+            >
+              <Menu className="w-5 h-5 text-slate-600" />
+            </button>
+            <button
+              onClick={() => router.back()}
+              className="flex items-center space-x-2 text-slate-600 hover:text-[#2563EB] transition hidden md:flex"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              <span className="font-medium">Back</span>
+            </button>
+            <h1 className="text-xl font-bold text-[#0F172A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
+              Help & Support
+            </h1>
+          </div>
           <div className="w-20"></div>
         </div>
       </header>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <>
+          <div 
+            className="fixed inset-0 bg-black/50 z-40 md:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-200 z-50 md:hidden flex flex-col">
+            <div className="p-4 border-b border-gray-200">
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center space-x-2 text-slate-600"
+              >
+                <ArrowLeft className="w-5 h-5" />
+                <span className="font-medium">Close</span>
+              </button>
+            </div>
+            <nav className="flex-1 p-4 space-y-2">
+              <button
+                onClick={() => { router.push('/'); setMobileMenuOpen(false); }}
+                className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
+              >
+                <MessageSquare className="w-5 h-5 text-slate-600" />
+                <span className="font-medium">Chat</span>
+              </button>
+              <button
+                onClick={() => { router.push('/history'); setMobileMenuOpen(false); }}
+                className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
+              >
+                <History className="w-5 h-5 text-slate-600" />
+                <span className="font-medium">History</span>
+              </button>
+              <button
+                onClick={() => { router.push('/models'); setMobileMenuOpen(false); }}
+                className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
+              >
+                <Cpu className="w-5 h-5 text-slate-600" />
+                <span className="font-medium">Models</span>
+              </button>
+              <button
+                onClick={() => { router.push('/donate'); setMobileMenuOpen(false); }}
+                className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
+              >
+                <Heart className="w-5 h-5 text-slate-600" />
+                <span className="font-medium">Donate</span>
+              </button>
+              <button
+                onClick={() => { router.push('/profile'); setMobileMenuOpen(false); }}
+                className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition"
+              >
+                <User className="w-5 h-5 text-slate-600" />
+                <span className="font-medium">Profile</span>
+              </button>
+              <button
+                onClick={() => { router.push('/help'); setMobileMenuOpen(false); }}
+                className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg bg-[#EFF6FF] text-[#2563EB]"
+              >
+                <HelpCircle className="w-5 h-5" />
+                <span className="font-medium">Help</span>
+              </button>
+            </nav>
+          </div>
+        </>
+      )}
 
       <main className="max-w-4xl mx-auto p-6 space-y-6">
         {/* Search */}

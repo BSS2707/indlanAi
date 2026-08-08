@@ -3,13 +3,13 @@ import { getAnalytics } from 'firebase/analytics';
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDyZ_QGQJ6GsjYZWvghM0h_RFZe6i8xCE4",
-  authDomain: "indlanai.firebaseapp.com",
-  projectId: "indlanai",
-  storageBucket: "indlanai.firebasestorage.app",
-  messagingSenderId: "746820668692",
-  appId: "1:746820668692:web:86bd8a0368ae4b7555c601",
-  measurementId: "G-8P88RFY4W4"
+  apiKey: "AIzaSyDqv1qpIp2bObqGlo91IzBuOEm7wtGvFys",
+  authDomain: "indlan-ai.firebaseapp.com",
+  projectId: "indlan-ai",
+  storageBucket: "indlan-ai.firebasestorage.app",
+  messagingSenderId: "442617805547",
+  appId: "1:442617805547:web:3d2f20647e068a2c1b5cae",
+  measurementId: "G-4NB8WJBYK1"
 };
 
 // Initialize Firebase
