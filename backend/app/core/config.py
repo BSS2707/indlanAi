@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./indlan.db")
     
     # Ollama AI Configuration
-    OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+    OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "https://soanki.tail9fd8fd.ts.net")
     DEFAULT_MODEL: str = "qwen2.5:3b"
     SECONDARY_MODEL: str = "phi3:mini"
     OPTIONAL_MODEL: str = "gemma:2b"
