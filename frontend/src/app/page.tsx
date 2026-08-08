@@ -38,7 +38,7 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [selectedModel, setSelectedModel] = useState<string>('qwen2.5:3b');
   const [isStreaming, setIsStreaming] = useState<boolean>(false);
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const [darkMode, setDarkMode] = useState<boolean>(true);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -226,9 +226,17 @@ export default function ChatPage() {
   );
 
   return (
-    <div className={`flex h-screen ${darkMode ? 'bg-[#0F172A]' : 'bg-white'}`}>
+    <div className={`flex h-screen ${darkMode ? 'bg-[#0F172A]' : 'bg-white'} relative`}>
+      {/* Mobile Overlay */}
+      {sidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+      
       {/* Sidebar */}
-      <aside className={`${sidebarOpen ? 'w-72' : 'w-16'} ${darkMode ? 'bg-[#1E293B] border-gray-700' : 'bg-white border-gray-200'} border-r flex flex-col transition-all duration-300`}>
+      <aside className={`${sidebarOpen ? 'w-72' : 'w-16'} ${darkMode ? 'bg-[#1E293B] border-gray-700' : 'bg-white border-gray-200'} border-r flex flex-col transition-all duration-300 fixed md:relative z-50 h-full`}>
         {/* Logo */}
         <div className="p-4 border-b border-gray-200">
           <button
@@ -345,7 +353,7 @@ export default function ChatPage() {
           <div className="flex items-center space-x-3">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 transition"
+              className="p-2 rounded-lg hover:bg-gray-100 transition md:hidden"
             >
               <MessageSquare className="w-5 h-5 text-slate-600" />
             </button>

@@ -45,7 +45,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left Side - Geometric Illustration */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-[#0F172A] to-[#1E293B] relative overflow-hidden">
+      <div className="hidden md:flex md:w-1/2 lg:w-1/2 bg-gradient-to-br from-[#0F172A] to-[#1E293B] relative overflow-hidden">
         {/* Geometric Shapes */}
         <div className="absolute top-20 left-20 w-64 h-64 bg-[#2563EB]/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-[#FBBF24]/10 rounded-full blur-3xl"></div>
@@ -70,7 +70,7 @@ export default function LoginPage() {
       </div>
 
       {/* Right Side - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
+      <div className="w-full md:w-1/2 lg:w-1/2 flex items-center justify-center p-4 sm:p-8">
         <div className="w-full max-w-md">
           {/* Mobile Logo */}
           <div className="lg:hidden flex flex-col items-center mb-8">
@@ -85,9 +85,9 @@ export default function LoginPage() {
           </div>
 
           {/* Login Card */}
-          <div className="premium-card p-8">
+          <div className="premium-card p-6 sm:p-8">
             <div className="mb-8">
-              <h2 className="text-2xl font-semibold text-[#0F172A] mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
+              <h2 className="text-xl sm:text-2xl font-semibold text-[#0F172A] mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
                 Sign in to your account
               </h2>
               <p className="text-slate-500">

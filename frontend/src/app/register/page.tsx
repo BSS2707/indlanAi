@@ -45,7 +45,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-8 bg-[#F8FAFC]">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-[#F8FAFC]">
       <div className="w-full max-w-lg">
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
@@ -54,7 +54,7 @@ export default function RegisterPage() {
             alt="IndLan AI"
             className="w-20 h-20 rounded-2xl object-cover mb-4 shadow-lg"
           />
-          <h1 className="text-3xl font-bold text-[#0F172A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]" style={{ fontFamily: 'Poppins, sans-serif' }}>
             Create your account
           </h1>
           <p className="text-slate-500 mt-2">
@@ -63,7 +63,7 @@ export default function RegisterPage() {
         </div>
 
         {/* Register Card */}
-        <div className="premium-card p-8">
+        <div className="premium-card p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-medium text-[#0F172A] mb-2">
