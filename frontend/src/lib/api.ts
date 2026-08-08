@@ -63,8 +63,9 @@ export async function register(username: string, email: string, password: string
     body: JSON.stringify({ username, email, password }),
   });
   if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.detail || 'Registration failed');
+    const error = await res.json().catch(() => ({ detail: `Registration failed: ${res.status}` }));
+    console.error('Registration error:', error);
+    throw new Error(error.detail || `Registration failed: ${res.status}`);
   }
   const data = await res.json();
   setAuthToken(data.access_token);
