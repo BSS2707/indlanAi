@@ -14,11 +14,12 @@ class Settings(BaseSettings):
     # Database
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./indlan.db")
     
-    # Ollama AI Configuration
-    OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "https://trustless-stubbed-harmonics.ngrok-free.dev")
-    DEFAULT_MODEL: str = "gemma:2b"
+    # AI API Configuration
+    AI_API_BASE_URL: str = os.getenv("AI_API_BASE_URL", "http://localhost:11434")
+    AI_API_KEY: str = os.getenv("AI_API_KEY", "647400e7f68e475893c9b71bf8b00179.wYeDJgHfCx2SQoXC0XOi_rFQ")
+    DEFAULT_MODEL: str = "qwen2.5:3b"
     SECONDARY_MODEL: str = "phi3:mini"
-    OPTIONAL_MODEL: str = "qwen2.5:3b"
+    OPTIONAL_MODEL: str = "gemma:2b"
     
     # CORS
     ALLOWED_ORIGINS: list = ["*"]

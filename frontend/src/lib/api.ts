@@ -112,7 +112,7 @@ export async function updateSettings(settings: Partial<UserSettings>): Promise<U
 
 export async function getModelStatus() {
   const res = await fetch(`${API_BASE_URL}/api/settings/models`);
-  if (!res.ok) return { ollama_online: false, models: [], recommended: ['qwen2.5:3b'] };
+  if (!res.ok) return { ai_online: false, models: [], recommended: ['qwen2.5:3b'] };
   return res.json();
 }
 

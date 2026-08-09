@@ -16,8 +16,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
     system_prompt: 'You are IndLan AI, a helpful, precise, and lightweight AI assistant created by Bhavya S Solanki at IndLan Technologies.',
     temperature: 0.7,
   });
-  const [modelStatus, setModelStatus] = useState<{ ollama_online: boolean; models: string[] }>({
-    ollama_online: false,
+  const [modelStatus, setModelStatus] = useState<{ ai_online: boolean; models: string[] }>({
+    ai_online: false,
     models: [],
   });
   const [saving, setSaving] = useState(false);
@@ -80,19 +80,19 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
         {/* Modal Body */}
         <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
           
-          {/* Ollama Service Health Banner */}
+          {/* AI Service Health Banner */}
           <div className="p-3 rounded-xl bg-slate-900/60 border border-white/5 flex items-center justify-between">
             <div className="flex items-center space-x-2.5 text-xs">
-              {modelStatus.ollama_online ? (
+              {modelStatus.ai_online ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
               ) : (
                 <XCircle className="w-4 h-4 text-amber-400 shrink-0" />
               )}
               <div>
                 <p className="font-medium text-white">
-                  Ollama Daemon: {modelStatus.ollama_online ? 'Online' : 'Offline / Unreachable'}
+                  AI Service: {modelStatus.ai_online ? 'Online' : 'Offline / Unreachable'}
                 </p>
-                <p className="text-[10px] text-slate-400">http://localhost:11434</p>
+                <p className="text-[10px] text-slate-400">API Connected</p>
               </div>
             </div>
             <button

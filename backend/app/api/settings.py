@@ -4,7 +4,7 @@ from app.core.database import get_db
 from app.api.auth import get_current_user
 from app.models.models import User, UserSettings
 from app.schemas.schemas import SettingsOut, SettingsUpdate
-from app.services.ollama_service import ollama_service
+from app.services.ollama_service import ai_service
 
 router = APIRouter(prefix="/api/settings", tags=["Settings"])
 
@@ -49,12 +49,12 @@ def update_settings(
 
 @router.get("/models")
 async def get_available_models():
-    """Fetch installed Ollama models and connection status."""
-    is_healthy = await ollama_service.check_health()
-    installed = await ollama_service.list_installed_models() if is_healthy else []
+    """Fetch available AI models and connection status."""
+    is_healthy = await ai_service.check_health()
+    installed = await ai_service.list_installed_models() if is_healthy else []
     
     return {
-        "ollama_online": is_healthy,
+        "ai_online": is_healthy,
         "models": installed,
         "recommended": ["qwen2.5:3b", "phi3:mini", "gemma:2b"]
     }

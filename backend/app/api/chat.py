@@ -9,7 +9,7 @@ from app.core.database import get_db
 from app.api.auth import get_optional_current_user
 from app.models.models import User, ChatSession, ChatMessage, UserSettings
 from app.schemas.schemas import ChatSessionOut, ChatSessionSimple, MessageCreate
-from app.services.ollama_service import ollama_service
+from app.services.ollama_service import ai_service
 from app.services.web_service import web_service
 
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
@@ -136,7 +136,7 @@ async def stream_chat_response(
         accumulated_text = ""
         yield f"[SESSION_ID:{session_id}]\n"
         
-        async for chunk in ollama_service.stream_chat(
+        async for chunk in ai_service.stream_chat(
             messages=formatted_messages,
             model=msg.model or "qwen2.5:3b",
             temperature=temperature,

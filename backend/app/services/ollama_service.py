@@ -3,23 +3,31 @@ import httpx
 from typing import AsyncGenerator, List, Dict
 from app.core.config import settings
 
-class OllamaService:
-    def __init__(self, base_url: str = settings.OLLAMA_BASE_URL):
+class AIService:
+    def __init__(self, base_url: str = settings.AI_API_BASE_URL):
         self.base_url = base_url
 
+    def _get_headers(self) -> Dict[str, str]:
+        headers = {
+            "User-Agent": "IndLanAI/1.0"
+        }
+        if settings.AI_API_KEY:
+            headers["Authorization"] = f"Bearer {settings.AI_API_KEY}"
+        return headers
+
     async def check_health(self) -> bool:
-        """Check if local Ollama service is reachable."""
+        """Check if AI service is reachable."""
         try:
-            async with httpx.AsyncClient(timeout=3.0) as client:
+            async with httpx.AsyncClient(timeout=5.0, headers=self._get_headers()) as client:
                 res = await client.get(f"{self.base_url}/api/tags")
                 return res.status_code == 200
         except Exception:
             return False
 
     async def list_installed_models(self) -> List[str]:
-        """Fetch list of models downloaded in Ollama."""
+        """Fetch list of models available in AI service."""
         try:
-            async with httpx.AsyncClient(timeout=5.0) as client:
+            async with httpx.AsyncClient(timeout=5.0, headers=self._get_headers()) as client:
                 res = await client.get(f"{self.base_url}/api/tags")
                 if res.status_code == 200:
                     data = res.json()
@@ -35,7 +43,7 @@ class OllamaService:
         temperature: float = 0.7,
         top_p: float = 0.9
     ) -> AsyncGenerator[str, None]:
-        """Stream response chunks token-by-token from local Ollama API."""
+        """Stream response chunks token-by-token from AI API."""
         url = f"{self.base_url}/api/chat"
         payload = {
             "model": model,
@@ -48,10 +56,10 @@ class OllamaService:
         }
 
         try:
-            async with httpx.AsyncClient(timeout=120.0) as client:
+            async with httpx.AsyncClient(timeout=120.0, headers=self._get_headers()) as client:
                 async with client.stream("POST", url, json=payload) as response:
                     if response.status_code != 200:
-                        yield f"[Error: Ollama service returned HTTP {response.status_code}. Make sure '{model}' is pulled via 'ollama pull {model}']"
+                        yield f"[Error: AI service returned HTTP {response.status_code}. Make sure '{model}' is available.]"
                         return
 
                     async for line in response.aiter_lines():
@@ -67,8 +75,8 @@ class OllamaService:
                         except json.JSONDecodeError:
                             continue
         except httpx.ConnectError:
-            yield f"[Ollama Connection Error: Local Ollama is not running on {self.base_url}. Please launch Ollama service using 'ollama serve' in terminal.]"
+            yield f"[AI Connection Error: AI service is not running on {self.base_url}. Please start the AI service.]"
         except Exception as e:
             yield f"[Error generating response: {str(e)}]"
 
-ollama_service = OllamaService()
+ai_service = AIService()

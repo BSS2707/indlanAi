@@ -7,7 +7,7 @@ import '@/lib/firebase';
 export const metadata: Metadata = {
   title: 'IndLan AI - Lightweight AI Platform',
   description: 'ChatGPT-like lightweight AI platform created by Bhavya S Solanki at IndLan Technologies, optimized for Core i5-3470 & 10GB RAM.',
-  keywords: ['IndLan AI', 'Bhavya S Solanki', 'IndLan Technologies', 'Ollama', 'Lightweight AI', 'Qwen2.5'],
+  keywords: ['IndLan AI', 'Bhavya S Solanki', 'IndLan Technologies', 'Lightweight AI', 'Qwen2.5'],
 };
 
 export default function RootLayout({
