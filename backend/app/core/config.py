@@ -17,13 +17,15 @@ class Settings(BaseSettings):
     # OpenAI-compatible AI API configuration (Groq or other provider)
     AI_API_BASE_URL: str = os.getenv("AI_API_BASE_URL", "https://api.groq.com/openai/v1")
     AI_API_KEY: str = os.getenv("AI_API_KEY", "")
-    DEFAULT_MODEL: str = os.getenv("DEFAULT_MODEL", "llama-3.3-70b-versatile")
-    SECONDARY_MODEL: str = os.getenv("SECONDARY_MODEL", "llama-3.1-8b-instant")
-    OPTIONAL_MODEL: str = os.getenv("OPTIONAL_MODEL", "qwen/qwen3-32b")
+    DEFAULT_MODEL: str = os.getenv("DEFAULT_MODEL", "qwen/qwen3.8-27b")
+    SECONDARY_MODEL: str = os.getenv("SECONDARY_MODEL", "openai/gpt-oss-20b")
+    OPTIONAL_MODEL: str = os.getenv("OPTIONAL_MODEL", "qwen/qwen3.8-27b")
 
     ALLOWED_ORIGINS: list = os.getenv("ALLOWED_ORIGINS", "*").split(",")
 
     class Config:
         case_sensitive = True
+        env_file = ".env"
+        extra = "ignore"
 
 settings = Settings()

@@ -13,9 +13,8 @@ interface ChatInputProps {
 }
 
 const MODELS = [
-  { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B Versatile', tag: 'Recommended' },
-  { id: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B Instant', tag: 'Fast' },
-  { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B', tag: 'Reasoning' },
+  { id: 'qwen/qwen3.8-27b', label: 'Qwen 3.8 27B', tag: 'Recommended' },
+  { id: 'openai/gpt-oss-20b', label: 'GPT OSS 20B', tag: 'Fast' },
 ];
 
 export function ChatInput({

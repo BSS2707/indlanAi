@@ -189,9 +189,9 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 AI_API_BASE_URL=https://api.groq.com/openai/v1
 AI_API_KEY=your-provider-api-key
-DEFAULT_MODEL=llama-3.3-70b-versatile
-SECONDARY_MODEL=llama-3.1-8b-instant
-OPTIONAL_MODEL=qwen/qwen3-32b
+DEFAULT_MODEL=qwen/qwen3.8-27b
+SECONDARY_MODEL=openai/gpt-oss-20b
+OPTIONAL_MODEL=qwen/qwen3.8-27b
 ```
 
 ## Development
@@ -325,7 +325,7 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 - Check CORS settings in backend
 
 ### AI responses are slow
-- Use `llama-3.1-8b-instant` for faster responses
+- Use `openai/gpt-oss-20b` for faster responses
 - Lower temperature in settings
 - Verify provider API connectivity and quota
 

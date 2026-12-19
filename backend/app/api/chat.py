@@ -66,7 +66,7 @@ def get_user_sessions(
 @router.post("/sessions", response_model=ChatSessionSimple)
 def create_session(
     title: str = "New Conversation",
-    model: str = "llama-3.3-70b-versatile",
+    model: str = "qwen/qwen3.8-27b",
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_optional_current_user)
 ):
@@ -124,7 +124,7 @@ async def stream_chat_response(
             id=session_id,
             user_id=user_id,
             title=title_text,
-            model_used=msg.model or "llama-3.3-70b-versatile"
+            model_used=msg.model or "qwen/qwen3.8-27b"
         )
         db.add(session)
         db.commit()
@@ -135,7 +135,7 @@ async def stream_chat_response(
                 id=session_id,
                 user_id=user_id,
                 title=msg.prompt[:30],
-                model_used=msg.model or "llama-3.3-70b-versatile"
+                model_used=msg.model or "qwen/qwen3.8-27b"
             )
             db.add(session)
             db.commit()
@@ -181,7 +181,7 @@ async def stream_chat_response(
         
         async for chunk in ai_service.stream_chat(
             messages=formatted_messages,
-            model=msg.model or "llama-3.3-70b-versatile",
+            model=msg.model or "qwen/qwen3.8-27b",
             temperature=temperature,
             top_p=top_p
         ):

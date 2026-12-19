@@ -12,7 +12,7 @@ interface SettingsModalProps {
 
 export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
   const [settings, setSettings] = useState<Partial<UserSettings>>({
-    default_model: 'llama-3.3-70b-versatile',
+    default_model: 'qwen/qwen3.8-27b',
     system_prompt: 'You are IndLan AI, a helpful, precise, and lightweight AI assistant created by Bhavya S Solanki at IndLan Technologies.',
     temperature: 0.7,
   });
@@ -110,13 +110,12 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               Default AI Model
             </label>
             <select
-              value={settings.default_model || 'llama-3.3-70b-versatile'}
+              value={settings.default_model || 'qwen/qwen3.8-27b'}
               onChange={(e) => setSettings({ ...settings, default_model: e.target.value })}
               className="w-full glass-input rounded-xl px-3 py-2 text-xs bg-slate-900"
             >
-              <option value="llama-3.3-70b-versatile">Llama 3.3 70B Versatile</option>
-              <option value="llama-3.1-8b-instant">Llama 3.1 8B Instant</option>
-              <option value="qwen/qwen3-32b">Qwen 3 32B</option>
+              <option value="qwen/qwen3.8-27b">Qwen 3.8 27B</option>
+              <option value="openai/gpt-oss-20b">GPT OSS 20B</option>
             </select>
           </div>
 

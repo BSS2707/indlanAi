@@ -19,7 +19,7 @@ export default function SettingsPage() {
   const { user, loading } = useAuth();
   const router = useRouter();
   
-  const [defaultModel, setDefaultModel] = useState('llama-3.3-70b-versatile');
+  const [defaultModel, setDefaultModel] = useState('qwen/qwen3.8-27b');
   const [temperature, setTemperature] = useState(0.7);
   const [topP, setTopP] = useState(0.9);
   const [language, setLanguage] = useState('en');
@@ -43,7 +43,7 @@ export default function SettingsPage() {
   const loadSettings = async () => {
     try {
       const settings = await getSettings();
-      setDefaultModel(settings.default_model || 'llama-3.3-70b-versatile');
+      setDefaultModel(settings.default_model || 'qwen/qwen3.8-27b');
       setTemperature(settings.temperature || 0.7);
       setTopP(settings.top_p || 0.9);
       setLanguage(settings.language || 'en');
@@ -142,9 +142,8 @@ export default function SettingsPage() {
                 onChange={(e) => setDefaultModel(e.target.value)}
                 className="w-full premium-input"
               >
-                <option value="llama-3.3-70b-versatile">Llama 3.3 70B Versatile (Recommended)</option>
-                <option value="llama-3.1-8b-instant">Llama 3.1 8B Instant</option>
-                <option value="qwen/qwen3-32b">Qwen 3 32B</option>
+                <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (Recommended)</option>
+                <option value="openai/gpt-oss-20b">GPT OSS 20B</option>
               </select>
             </div>
 

@@ -57,8 +57,7 @@ async def get_available_models():
         "ai_online": is_healthy,
         "models": installed,
         "recommended": [
-            "llama-3.3-70b-versatile",
-            "llama-3.1-8b-instant",
-            "qwen/qwen3-32b",
+            "qwen/qwen3.8-27b",
+            "openai/gpt-oss-20b",
         ]
     }

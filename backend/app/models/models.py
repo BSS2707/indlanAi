@@ -21,7 +21,7 @@ class ChatSession(Base):
     id = Column(String(36), primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     title = Column(String(255), default="New Conversation")
-    model_used = Column(String(100), default="llama-3.3-70b-versatile")
+    model_used = Column(String(100), default="qwen/qwen3.8-27b")
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
@@ -44,7 +44,7 @@ class UserSettings(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
-    default_model = Column(String(100), default="llama-3.3-70b-versatile")
+    default_model = Column(String(100), default="qwen/qwen3.8-27b")
     system_prompt = Column(Text, default="You are IndLan AI, a helpful, precise, and lightweight AI assistant created by Bhavya S Solanki at IndLan Technologies.")
     temperature = Column(Float, default=0.7)
     top_p = Column(Float, default=0.9)
