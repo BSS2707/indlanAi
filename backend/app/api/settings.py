@@ -56,5 +56,9 @@ async def get_available_models():
     return {
         "ai_online": is_healthy,
         "models": installed,
-        "recommended": ["qwen2.5:3b", "phi3:mini", "gemma:2b"]
+        "recommended": [
+            "llama-3.3-70b-versatile",
+            "llama-3.1-8b-instant",
+            "qwen/qwen3-32b",
+        ]
     }

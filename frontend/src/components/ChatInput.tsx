@@ -13,9 +13,9 @@ interface ChatInputProps {
 }
 
 const MODELS = [
-  { id: 'qwen2.5:3b', label: 'Qwen 2.5 3B (Primary)', tag: 'Recommended' },
-  { id: 'phi3:mini', label: 'Phi-3 Mini (Secondary)', tag: 'Fast' },
-  { id: 'gemma:2b', label: 'Gemma 2B (Optional)', tag: 'Ultra-Light' },
+  { id: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B Versatile', tag: 'Recommended' },
+  { id: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B Instant', tag: 'Fast' },
+  { id: 'qwen/qwen3-32b', label: 'Qwen 3 32B', tag: 'Reasoning' },
 ];
 
 export function ChatInput({

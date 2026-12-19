@@ -27,15 +27,14 @@ A modern AI chat application with support for multiple Indian languages, built w
 - **FastAPI** - Python web framework
 - **SQLAlchemy** - ORM
 - **SQLite** - Database
-- **Ollama** - Local AI model hosting
 - **Pydantic** - Data validation
 
 ## Prerequisites
 
 - Node.js 18+ and npm
 - Python 3.9+
-- Ollama installed and running
-- At least one AI model pulled in Ollama (e.g., `ollama pull qwen2.5:3b`)
+- An OpenAI-compatible AI provider API key (Groq or another compatible provider)
+- IndLan runtime extras: `pip install -r requirements.txt`
 
 ## Installation
 
@@ -102,20 +101,6 @@ npm run dev
 ```
 
 The frontend will be available at `http://localhost:3000`
-
-## Ollama Setup
-
-1. Install Ollama from [ollama.com](https://ollama.com)
-
-2. Pull a model:
-```bash
-ollama pull qwen2.5:3b
-```
-
-3. Start Ollama:
-```bash
-ollama serve
-```
 
 ## Usage
 
@@ -200,10 +185,13 @@ indlanAi/
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 
-### Backend (app/core/config.py)
+### Backend (environment variables)
 ```
-OLLAMA_BASE_URL=http://localhost:11434
-DEFAULT_MODEL=qwen2.5:3b
+AI_API_BASE_URL=https://api.groq.com/openai/v1
+AI_API_KEY=your-provider-api-key
+DEFAULT_MODEL=llama-3.3-70b-versatile
+SECONDARY_MODEL=llama-3.1-8b-instant
+OPTIONAL_MODEL=qwen/qwen3-32b
 ```
 
 ## Development
@@ -270,12 +258,13 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
    - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
    - Add Environment Variables:
      - `DATABASE_URL`: Your PostgreSQL connection string
-     - `OLLAMA_BASE_URL`: Your Ollama server URL
+     - `AI_API_BASE_URL`: OpenAI-compatible API base URL
+     - `AI_API_KEY`: Provider API key
      - `SECRET_KEY`: Generate a random secret key
    - Click "Create Web Service"
    - Copy the deployed backend URL
 
-5. **Note**: For production, you'll need a separate Ollama server or switch to a cloud AI API
+5. **Note**: Store the provider API key only in Render environment variables. Never commit it to GitHub.
 
 #### Frontend Deployment (Vercel)
 
@@ -328,7 +317,7 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ### Backend won't start
 - Ensure Python 3.9+ is installed
 - Check that all dependencies are installed
-- Verify Ollama is running
+- Verify `AI_API_BASE_URL` and `AI_API_KEY` are configured
 
 ### Frontend can't connect to backend
 - Check that backend is running on port 8000
@@ -336,9 +325,9 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 - Check CORS settings in backend
 
 ### AI responses are slow
-- Use a smaller model (qwen2.5:3b)
+- Use `llama-3.1-8b-instant` for faster responses
 - Lower temperature in settings
-- Ensure Ollama has sufficient resources
+- Verify provider API connectivity and quota
 
 ### Deployment Issues
 - Check Render logs for backend errors

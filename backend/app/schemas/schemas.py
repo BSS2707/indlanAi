@@ -28,7 +28,7 @@ class UserOut(BaseModel):
 
 # Settings Schemas
 class SettingsUpdate(BaseModel):
-    default_model: Optional[str] = "qwen2.5:3b"
+    default_model: Optional[str] = "llama-3.3-70b-versatile"
     system_prompt: Optional[str] = None
     temperature: Optional[float] = 0.7
     top_p: Optional[float] = 0.9
@@ -50,7 +50,7 @@ class SettingsOut(BaseModel):
 class MessageCreate(BaseModel):
     session_id: Optional[str] = None
     prompt: str
-    model: Optional[str] = "qwen2.5:3b"
+    model: Optional[str] = "llama-3.3-70b-versatile"
 
 class ChatMessageOut(BaseModel):
     id: int

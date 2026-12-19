@@ -33,7 +33,7 @@ export default function ChatPage() {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [selectedModel, setSelectedModel] = useState<string>('qwen2.5:3b');
+  const [selectedModel, setSelectedModel] = useState<string>('llama-3.3-70b-versatile');
   const [isStreaming, setIsStreaming] = useState<boolean>(false);
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
   const [darkMode, setDarkMode] = useState<boolean>(true);

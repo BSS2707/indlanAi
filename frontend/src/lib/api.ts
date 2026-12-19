@@ -112,7 +112,11 @@ export async function updateSettings(settings: Partial<UserSettings>): Promise<U
 
 export async function getModelStatus() {
   const res = await fetch(`${API_BASE_URL}/api/settings/models`);
-  if (!res.ok) return { ai_online: false, models: [], recommended: ['qwen2.5:3b'] };
+  if (!res.ok) return {
+      ai_online: false,
+      models: [],
+      recommended: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b'],
+    };
   return res.json();
 }
 
@@ -277,5 +281,17 @@ export async function generateReport(type: string, format: string, dateRange: st
     method: 'POST',
   });
   if (!res.ok) throw new Error('Failed to generate report');
+  return res.json();
+}
+
+export async function executeIndLan(code: string): Promise<{ stdout: string; ok: boolean; error?: string }> {
+  const res = await fetchWithAuth('/api/chat/execute', {
+    method: 'POST',
+    body: JSON.stringify({ code }),
+  });
+  if (!res.ok) {
+    const error = await res.json().catch(() => ({ detail: `Execution failed: ${res.status}` }));
+    throw new Error(error.detail || 'IndLan execution failed');
+  }
   return res.json();
 }

@@ -1,18 +1,57 @@
 import re
 import uuid
+import io
+import contextlib
 from typing import List, Optional
 from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
+
 from app.core.database import get_db
 from app.api.auth import get_optional_current_user
 from app.models.models import User, ChatSession, ChatMessage, UserSettings
 from app.schemas.schemas import ChatSessionOut, ChatSessionSimple, MessageCreate
-from app.services.ollama_service import ai_service
+from app.services.ollama_service import ai_service, INDLAN_SYSTEM_PROMPT
 from app.services.web_service import web_service
 
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
+
+
+class IndLanExecuteRequest(BaseModel):
+    code: str = Field(..., min_length=1, max_length=100_000)
+
+
+class IndLanExecuteResponse(BaseModel):
+    stdout: str
+    ok: bool
+    error: Optional[str] = None
+
+
+@router.post("/execute", response_model=IndLanExecuteResponse)
+async def execute_indlan(request: IndLanExecuteRequest):
+    """Execute official IndLan source using the IndLan Python API."""
+    try:
+        import indlan as ind
+    except ImportError:
+        raise HTTPException(
+            status_code=503,
+            detail="IndLan runtime is not installed on the server.",
+        )
+
+    stdout = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stdout):
+            ind.run(request.code)
+        return IndLanExecuteResponse(stdout=stdout.getvalue(), ok=True)
+    except Exception as exc:
+        return IndLanExecuteResponse(
+            stdout=stdout.getvalue(),
+            ok=False,
+            error=str(exc),
+        )
+
 
 @router.get("/sessions", response_model=List[ChatSessionSimple])
 def get_user_sessions(
@@ -27,7 +66,7 @@ def get_user_sessions(
 @router.post("/sessions", response_model=ChatSessionSimple)
 def create_session(
     title: str = "New Conversation",
-    model: str = "qwen2.5:3b",
+    model: str = "llama-3.3-70b-versatile",
     db: Session = Depends(get_db),
     current_user: Optional[User] = Depends(get_optional_current_user)
 ):
@@ -85,7 +124,7 @@ async def stream_chat_response(
             id=session_id,
             user_id=user_id,
             title=title_text,
-            model_used=msg.model or "qwen2.5:3b"
+            model_used=msg.model or "llama-3.3-70b-versatile"
         )
         db.add(session)
         db.commit()
@@ -96,16 +135,20 @@ async def stream_chat_response(
                 id=session_id,
                 user_id=user_id,
                 title=msg.prompt[:30],
-                model_used=msg.model or "qwen2.5:3b"
+                model_used=msg.model or "llama-3.3-70b-versatile"
             )
             db.add(session)
             db.commit()
 
     settings = db.query(UserSettings).filter(UserSettings.user_id == user_id).first() if current_user else None
     language = settings.language if settings else "en"
-    
-    # Use custom system prompt if set, otherwise use a minimal default
-    system_prompt = settings.system_prompt if settings and settings.system_prompt else "You are IndLan AI, a helpful AI assistant developed and created by Bhavya S Solanki at IndLan Technologies. Keep answers short and concise. Use minimal words."
+
+    # The IndLan prompt is mandatory; user settings may add, but never remove, it.
+    custom_prompt = settings.system_prompt if settings and settings.system_prompt else ""
+    system_prompt = INDLAN_SYSTEM_PROMPT
+    if custom_prompt.strip():
+        system_prompt += "\n\nAdditional user preference:\n" + custom_prompt.strip()
+    system_prompt += f"\nPreferred response language: {language}. Programming code must remain in IndLan syntax."
     temperature = settings.temperature if settings else 0.7
     top_p = settings.top_p if settings else 0.9
 
@@ -138,7 +181,7 @@ async def stream_chat_response(
         
         async for chunk in ai_service.stream_chat(
             messages=formatted_messages,
-            model=msg.model or "qwen2.5:3b",
+            model=msg.model or "llama-3.3-70b-versatile",
             temperature=temperature,
             top_p=top_p
         ):

@@ -22,44 +22,44 @@ export default function ModelsPage() {
   const { user, loading } = useAuth();
   const router = useRouter();
   
-  const [selectedModel, setSelectedModel] = useState('qwen2.5:3b');
+  const [selectedModel, setSelectedModel] = useState('llama-3.3-70b-versatile');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const models = [
     {
-      id: 'qwen2.5:3b',
-      name: 'Qwen 2.5 3B',
-      description: 'Lightweight and efficient model for everyday tasks',
-      size: '1.8 GB',
-      parameters: '3B',
-      speed: 'Fast',
-      accuracy: 'Good',
-      useCase: 'General purpose, quick responses',
-      pricing: 'Free',
-      status: 'available'
-    },
-    {
-      id: 'qwen2.5:7b',
-      name: 'Qwen 2.5 7B',
-      description: 'Balanced model for complex tasks and reasoning',
-      size: '4.2 GB',
-      parameters: '7B',
-      speed: 'Medium',
-      accuracy: 'High',
-      useCase: 'Complex reasoning, coding, analysis',
-      pricing: 'Free',
-      status: 'available'
-    },
-    {
-      id: 'llama3:8b',
-      name: 'Llama 3 8B',
-      description: 'High-performance model for advanced applications',
-      size: '4.7 GB',
-      parameters: '8B',
+      id: 'llama-3.3-70b-versatile',
+      name: 'Llama 3.3 70B Versatile',
+      description: 'High-quality general model for reasoning and detailed IndLan assistance',
+      size: 'Cloud',
+      parameters: '70B',
       speed: 'Medium',
       accuracy: 'Very High',
-      useCase: 'Advanced tasks, research, content creation',
-      pricing: 'Free',
+      useCase: 'Complex reasoning, coding, analysis',
+      pricing: 'Provider usage',
+      status: 'available'
+    },
+    {
+      id: 'llama-3.1-8b-instant',
+      name: 'Llama 3.1 8B Instant',
+      description: 'Fast model for short answers and everyday chat',
+      size: 'Cloud',
+      parameters: '8B',
+      speed: 'Fast',
+      accuracy: 'High',
+      useCase: 'General purpose, quick responses',
+      pricing: 'Provider usage',
+      status: 'available'
+    },
+    {
+      id: 'qwen/qwen3-32b',
+      name: 'Qwen 3 32B',
+      description: 'Balanced model for structured coding and technical tasks',
+      size: 'Cloud',
+      parameters: '32B',
+      speed: 'Medium',
+      accuracy: 'Very High',
+      useCase: 'Programming, debugging, technical analysis',
+      pricing: 'Provider usage',
       status: 'available'
     },
   ];
@@ -278,9 +278,9 @@ export default function ModelsPage() {
               <thead>
                 <tr className="border-b border-gray-200">
                   <th className="text-left py-3 px-4 text-sm font-medium text-slate-500">Feature</th>
-                  <th className="text-center py-3 px-4 text-sm font-medium text-slate-500">Qwen 2.5 3B</th>
-                  <th className="text-center py-3 px-4 text-sm font-medium text-slate-500">Qwen 2.5 7B</th>
-                  <th className="text-center py-3 px-4 text-sm font-medium text-slate-500">Llama 3 8B</th>
+                  <th className="text-center py-3 px-4 text-sm font-medium text-slate-500">Llama 3.3 70B Versatile</th>
+                  <th className="text-center py-3 px-4 text-sm font-medium text-slate-500">Llama 3.1 8B Instant</th>
+                  <th className="text-center py-3 px-4 text-sm font-medium text-slate-500">Qwen 3 32B</th>
                 </tr>
               </thead>
               <tbody>
@@ -292,21 +292,21 @@ export default function ModelsPage() {
                 </tr>
                 <tr className="border-b border-gray-100">
                   <td className="py-3 px-4 text-sm text-slate-600">Accuracy</td>
-                  <td className="py-3 px-4 text-center text-sm text-slate-500">Good</td>
+                  <td className="py-3 px-4 text-center text-sm text-slate-500">Very High</td>
                   <td className="py-3 px-4 text-center text-sm text-slate-500">High</td>
                   <td className="py-3 px-4 text-center text-sm text-slate-500">Very High</td>
                 </tr>
                 <tr className="border-b border-gray-100">
                   <td className="py-3 px-4 text-sm text-slate-600">Memory Usage</td>
+                  <td className="py-3 px-4 text-center text-sm text-slate-500">High</td>
                   <td className="py-3 px-4 text-center text-sm text-slate-500">Low</td>
-                  <td className="py-3 px-4 text-center text-sm text-slate-500">Medium</td>
                   <td className="py-3 px-4 text-center text-sm text-slate-500">Medium</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 text-sm text-slate-600">Best For</td>
-                  <td className="py-3 px-4 text-center text-sm text-slate-500">Quick tasks</td>
                   <td className="py-3 px-4 text-center text-sm text-slate-500">Complex tasks</td>
-                  <td className="py-3 px-4 text-center text-sm text-slate-500">Advanced tasks</td>
+                  <td className="py-3 px-4 text-center text-sm text-slate-500">Quick tasks</td>
+                  <td className="py-3 px-4 text-center text-sm text-slate-500">Programming, debugging</td>
                 </tr>
               </tbody>
             </table>
@@ -326,7 +326,7 @@ export default function ModelsPage() {
               </div>
               <div>
                 <p className="font-medium text-[#0F172A]">For quick responses</p>
-                <p className="text-sm text-slate-500">Use Qwen 2.5 3B for fast, everyday conversations</p>
+                <p className="text-sm text-slate-500">Use Llama 3.1 8B Instant for fast, everyday conversations</p>
               </div>
             </div>
             
@@ -336,7 +336,7 @@ export default function ModelsPage() {
               </div>
               <div>
                 <p className="font-medium text-[#0F172A]">For complex tasks</p>
-                <p className="text-sm text-slate-500">Use Qwen 2.5 7B for coding, analysis, and reasoning</p>
+                <p className="text-sm text-slate-500">Use Llama 3.3 70B Versatile for coding, analysis, and reasoning</p>
               </div>
             </div>
             
@@ -346,7 +346,7 @@ export default function ModelsPage() {
               </div>
               <div>
                 <p className="font-medium text-[#0F172A]">For advanced applications</p>
-                <p className="text-sm text-slate-500">Use Llama 3 8B for research and content creation</p>
+                <p className="text-sm text-slate-500">Use Qwen 3 32B for research and content creation</p>
               </div>
             </div>
           </div>
