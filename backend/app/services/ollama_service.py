@@ -139,6 +139,7 @@ class AIService:
             "stream": True,
             "temperature": temperature,
             "top_p": top_p,
+            "max_tokens": 512,
         }
 
         try:
@@ -147,7 +148,10 @@ class AIService:
                     if response.status_code != 200:
                         detail = await response.aread()
                         message = detail.decode("utf-8", errors="replace")[:500]
-                        yield f"[Error: AI service returned HTTP {response.status_code}. {message}]"
+                        if response.status_code == 429:
+                            yield "[Error: AI provider rate limit reached. Please wait a moment or upgrade the provider plan.]"
+                        else:
+                            yield f"[Error: AI service returned HTTP {response.status_code}. {message}]"
                         return
 
                     async for line in response.aiter_lines():
