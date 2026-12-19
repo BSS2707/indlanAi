@@ -129,7 +129,7 @@ class AIService:
         top_p: float = 0.9,
     ) -> AsyncGenerator[str, None]:
         if not settings.AI_API_KEY:
-            yield "[Error: AI_API_KEY is not configured on the server.]"
+            yield "[Error: The AI provider key is not configured on the server. Set AI_API_KEY or GROQ_API_KEY in the deployment environment.]"
             return
 
         url = f"{self.base_url}/chat/completions"

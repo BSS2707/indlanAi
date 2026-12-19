@@ -16,7 +16,7 @@ class Settings(BaseSettings):
 
     # OpenAI-compatible AI API configuration (Groq or other provider)
     AI_API_BASE_URL: str = os.getenv("AI_API_BASE_URL", "https://api.groq.com/openai/v1")
-    AI_API_KEY: str = os.getenv("AI_API_KEY", "")
+    AI_API_KEY: str = os.getenv("AI_API_KEY") or os.getenv("GROQ_API_KEY", "")
     DEFAULT_MODEL: str = os.getenv("DEFAULT_MODEL", "qwen/qwen3.8-27b")
     SECONDARY_MODEL: str = os.getenv("SECONDARY_MODEL", "openai/gpt-oss-20b")
     OPTIONAL_MODEL: str = os.getenv("OPTIONAL_MODEL", "qwen/qwen3.8-27b")

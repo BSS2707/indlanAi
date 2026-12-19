@@ -5,6 +5,7 @@ from app.api.auth import get_current_user
 from app.models.models import User, UserSettings
 from app.schemas.schemas import SettingsOut, SettingsUpdate
 from app.services.ollama_service import ai_service
+from app.core.config import settings as app_settings
 
 router = APIRouter(prefix="/api/settings", tags=["Settings"])
 
@@ -55,6 +56,7 @@ async def get_available_models():
     
     return {
         "ai_online": is_healthy,
+        "ai_configured": bool(app_settings.AI_API_KEY),
         "models": installed,
         "recommended": [
             "qwen/qwen3.8-27b",
