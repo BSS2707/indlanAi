@@ -22,8 +22,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let didReceiveAuthState = false;
+
     // Listen for Firebase Auth changes
     const unsubscribe = onAuthStateChanged(auth, async (fbUser: FirebaseUser | null) => {
+      didReceiveAuthState = true;
       if (fbUser) {
         const formattedUser: User = {
           id: fbUser.uid,
@@ -55,7 +58,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoading(false);
     });
 
-    return () => unsubscribe();
+    const authFallbackTimer = window.setTimeout(() => {
+      if (!didReceiveAuthState) {
+        setLoading(false);
+      }
+    }, 5000);
+
+    return () => {
+      window.clearTimeout(authFallbackTimer);
+      unsubscribe();
+    };
   }, []);
 
   const loginUser = async (email: string, pass: string) => {

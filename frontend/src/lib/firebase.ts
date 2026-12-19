@@ -21,7 +21,11 @@ const googleProvider = new GoogleAuthProvider();
 // Initialize Analytics (only in browser)
 let analytics;
 if (typeof window !== 'undefined') {
-  analytics = getAnalytics(app);
+  try {
+    analytics = getAnalytics(app);
+  } catch (error) {
+    console.warn('Firebase Analytics unavailable:', error);
+  }
 }
 
 export { app, auth, googleProvider, analytics };
