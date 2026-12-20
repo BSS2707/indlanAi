@@ -139,7 +139,7 @@ class AIService:
             "stream": True,
             "temperature": temperature,
             "top_p": top_p,
-            "max_tokens": 512,
+            "max_tokens": settings.MAX_TOKENS,
         }
 
         try:

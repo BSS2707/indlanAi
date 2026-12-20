@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     DEFAULT_MODEL: str = os.getenv("DEFAULT_MODEL", "qwen/qwen3.8-27b")
     SECONDARY_MODEL: str = os.getenv("SECONDARY_MODEL", "openai/gpt-oss-20b")
     OPTIONAL_MODEL: str = os.getenv("OPTIONAL_MODEL", "qwen/qwen3.8-27b")
+    MAX_TOKENS: int = int(os.getenv("MAX_TOKENS", "1000"))
 
     ALLOWED_ORIGINS: list = os.getenv("ALLOWED_ORIGINS", "*").split(",")
 
