@@ -1,6 +1,8 @@
 import { ChatSession, ChatMessage, UserSettings, User } from '@/types';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://indlanai-backend.onrender.com';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || (
+  process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : ''
+);
 
 export function getAuthToken(): string | null {
   if (typeof window !== 'undefined') {
